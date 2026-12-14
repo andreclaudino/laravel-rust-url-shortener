@@ -29,3 +29,5 @@ storage/app/*
 
 # Helm dependency archives (rebuilt with `helm dependency build`)
 charts/webapp/charts/
+__pycache__/
+*.pyc
