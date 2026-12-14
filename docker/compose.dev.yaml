@@ -20,6 +20,26 @@ services:
       interval: 2s
       retries: 30
 
+  php:
+    image: laravel-rust-lab/php-dev:latest
+    build:
+      context: ..
+      dockerfile: docker/php-dev.Dockerfile
+    working_dir: /workspace/apps/laravel-php
+    ports:
+      - "8001:8000"
+    environment:
+      DB_URL: postgres://app:secret@postgres/linkshort_php
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ..:/workspace
+      - ${HOME}/.cache/laravel-rust-lab/composer:/root/.composer
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   dev:
     image: laravel-rust-lab/dev:latest
     build:
