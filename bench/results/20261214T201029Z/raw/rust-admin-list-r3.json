@@ -1,0 +1,29 @@
+{
+  "stack": "rust",
+  "workload": "admin-list",
+  "rep": 3,
+  "vus": 30,
+  "started_at": "2026-12-14T20:43:20Z",
+  "finished_at": "2026-12-14T20:44:38Z",
+  "k6": {
+    "requests": 3849,
+    "rps": 63.900342995764326,
+    "failed_rate": 0,
+    "p50_ms": 495.32594,
+    "p95_ms": 696.9101013999999,
+    "p99_ms": 798.9850328,
+    "avg_ms": 468.4341688812683,
+    "max_ms": 1301.415662,
+    "iterations": 3849,
+    "bad_responses": 0,
+    "vus_max": 30,
+    "workload": "admin-list"
+  },
+  "app_cpu_avg_cores": 0.0277,
+  "app_cpu_max_cores": 0.2101,
+  "app_mem_avg_mb": 21.36,
+  "app_mem_max_mb": 21.55,
+  "cpu_samples": 33,
+  "clicks_delta": null,
+  "click_drain_seconds": null
+}

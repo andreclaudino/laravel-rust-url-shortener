@@ -1,0 +1,29 @@
+{
+  "stack": "php",
+  "workload": "admin-list",
+  "rep": 3,
+  "vus": 30,
+  "started_at": "2026-12-14T20:44:42Z",
+  "finished_at": "2026-12-14T20:46:01Z",
+  "k6": {
+    "requests": 1381,
+    "rps": 22.666234852385152,
+    "failed_rate": 0,
+    "p50_ms": 1190.362854,
+    "p95_ms": 2607.019797,
+    "p99_ms": 3200.6839558000006,
+    "avg_ms": 1313.42746511658,
+    "max_ms": 4311.252509,
+    "iterations": 1381,
+    "bad_responses": 0,
+    "vus_max": 30,
+    "workload": "admin-list"
+  },
+  "app_cpu_avg_cores": 0.2939,
+  "app_cpu_max_cores": 2.3778,
+  "app_mem_avg_mb": 166.12,
+  "app_mem_max_mb": 166.48,
+  "cpu_samples": 33,
+  "clicks_delta": null,
+  "click_drain_seconds": null
+}

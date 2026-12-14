@@ -1,0 +1,29 @@
+{
+  "stack": "axum",
+  "workload": "admin-list",
+  "rep": 1,
+  "vus": 30,
+  "started_at": "2026-12-14T20:37:51Z",
+  "finished_at": "2026-12-14T20:39:09Z",
+  "k6": {
+    "requests": 2620,
+    "rps": 43.29625911324068,
+    "failed_rate": 0,
+    "p50_ms": 600.222139,
+    "p95_ms": 1298.77463685,
+    "p99_ms": 1411.75163688,
+    "avg_ms": 689.8435968782451,
+    "max_ms": 1812.20559,
+    "iterations": 2620,
+    "bad_responses": 0,
+    "vus_max": 30,
+    "workload": "admin-list"
+  },
+  "app_cpu_avg_cores": 0.0153,
+  "app_cpu_max_cores": 0.1342,
+  "app_mem_avg_mb": 3.97,
+  "app_mem_max_mb": 3.99,
+  "cpu_samples": 32,
+  "clicks_delta": null,
+  "click_drain_seconds": null
+}

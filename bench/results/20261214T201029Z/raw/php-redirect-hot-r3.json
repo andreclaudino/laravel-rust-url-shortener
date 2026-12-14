@@ -1,0 +1,29 @@
+{
+  "stack": "php",
+  "workload": "redirect-hot",
+  "rep": 3,
+  "vus": 50,
+  "started_at": "2026-12-14T20:30:23Z",
+  "finished_at": "2026-12-14T20:31:41Z",
+  "k6": {
+    "requests": 7542,
+    "rps": 124.40596358576414,
+    "failed_rate": 0,
+    "p50_ms": 309.1198675,
+    "p95_ms": 905.3716542499999,
+    "p99_ms": 1197.62708856,
+    "avg_ms": 400.25922367594944,
+    "max_ms": 1801.153222,
+    "iterations": 7542,
+    "bad_responses": 0,
+    "vus_max": 50,
+    "workload": "redirect-hot"
+  },
+  "app_cpu_avg_cores": 0.968,
+  "app_cpu_max_cores": 6.936,
+  "app_mem_avg_mb": 166.28,
+  "app_mem_max_mb": 168.55,
+  "cpu_samples": 33,
+  "clicks_delta": 7542,
+  "click_drain_seconds": 0.33
+}

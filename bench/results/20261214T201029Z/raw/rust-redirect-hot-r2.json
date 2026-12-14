@@ -1,0 +1,29 @@
+{
+  "stack": "rust",
+  "workload": "redirect-hot",
+  "rep": 2,
+  "vus": 50,
+  "started_at": "2026-12-14T20:18:44Z",
+  "finished_at": "2026-12-14T20:20:01Z",
+  "k6": {
+    "requests": 283218,
+    "rps": 4718.302293849827,
+    "failed_rate": 0.00018360414945377767,
+    "p50_ms": 5.1608149999999995,
+    "p95_ms": 51.09375979999998,
+    "p99_ms": 57.85175632000003,
+    "avg_ms": 10.539735928666046,
+    "max_ms": 3710.027474,
+    "iterations": 283218,
+    "bad_responses": 52,
+    "vus_max": 50,
+    "workload": "redirect-hot"
+  },
+  "app_cpu_avg_cores": 0.5068,
+  "app_cpu_max_cores": 4.0607,
+  "app_mem_avg_mb": 22.19,
+  "app_mem_max_mb": 22.49,
+  "cpu_samples": 32,
+  "clicks_delta": 24275,
+  "click_drain_seconds": null
+}

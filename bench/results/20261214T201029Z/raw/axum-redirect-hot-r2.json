@@ -1,0 +1,29 @@
+{
+  "stack": "axum",
+  "workload": "redirect-hot",
+  "rep": 2,
+  "vus": 50,
+  "started_at": "2026-12-14T20:23:30Z",
+  "finished_at": "2026-12-14T20:24:48Z",
+  "k6": {
+    "requests": 423419,
+    "rps": 7056.88346408332,
+    "failed_rate": 0,
+    "p50_ms": 2.531513,
+    "p95_ms": 37.49212719999998,
+    "p99_ms": 44.2014146,
+    "avg_ms": 7.03330997458778,
+    "max_ms": 77.68623,
+    "iterations": 423419,
+    "bad_responses": 0,
+    "vus_max": 50,
+    "workload": "redirect-hot"
+  },
+  "app_cpu_avg_cores": 0.3244,
+  "app_cpu_max_cores": 2.7303,
+  "app_mem_avg_mb": 4.16,
+  "app_mem_max_mb": 4.28,
+  "cpu_samples": 33,
+  "clicks_delta": 24684,
+  "click_drain_seconds": null
+}

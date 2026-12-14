@@ -1,0 +1,179 @@
+{
+  "redirect-hot": {
+    "rust": {
+      "reps": 3,
+      "rps": 4718.3023,
+      "p50_ms": 5.238,
+      "p95_ms": 51.0938,
+      "p99_ms": 57.8518,
+      "bad_responses": 52,
+      "cpu_cores": 0.5068,
+      "mem_mb": 22.19,
+      "requests": 283218,
+      "clicks_delta": 24275,
+      "click_drain_seconds": null,
+      "rps_per_core": 9310.0,
+      "rps_values": [
+        4793.4,
+        4718.3,
+        3771.0
+      ]
+    },
+    "php": {
+      "reps": 3,
+      "rps": 124.406,
+      "p50_ms": 334.076,
+      "p95_ms": 905.3717,
+      "p99_ms": 1194.9248,
+      "bad_responses": 0,
+      "cpu_cores": 0.968,
+      "mem_mb": 165.9,
+      "requests": 7542,
+      "clicks_delta": 7542,
+      "click_drain_seconds": 0.33,
+      "rps_per_core": 128.5,
+      "rps_values": [
+        123.0,
+        128.2,
+        124.4
+      ]
+    },
+    "axum": {
+      "reps": 3,
+      "rps": 6966.8599,
+      "p50_ms": 2.5353,
+      "p95_ms": 37.4921,
+      "p99_ms": 44.2014,
+      "bad_responses": 0,
+      "cpu_cores": 0.3656,
+      "mem_mb": 4.16,
+      "requests": 418196,
+      "clicks_delta": 24684,
+      "click_drain_seconds": null,
+      "rps_per_core": 19056.0,
+      "rps_values": [
+        6966.9,
+        7056.9,
+        6921.3
+      ]
+    }
+  },
+  "admin-list": {
+    "rust": {
+      "reps": 3,
+      "rps": 63.9003,
+      "p50_ms": 495.3259,
+      "p95_ms": 696.6591,
+      "p99_ms": 798.4246,
+      "bad_responses": 0,
+      "cpu_cores": 0.0277,
+      "mem_mb": 22.73,
+      "requests": 3849,
+      "clicks_delta": null,
+      "click_drain_seconds": null,
+      "rps_per_core": 2306.9,
+      "rps_values": [
+        63.1,
+        66.0,
+        63.9
+      ]
+    },
+    "php": {
+      "reps": 3,
+      "rps": 22.3927,
+      "p50_ms": 1193.7796,
+      "p95_ms": 2602.1271,
+      "p99_ms": 3200.684,
+      "bad_responses": 0,
+      "cpu_cores": 0.291,
+      "mem_mb": 166.16,
+      "requests": 1371,
+      "clicks_delta": null,
+      "click_drain_seconds": null,
+      "rps_per_core": 77.0,
+      "rps_values": [
+        22.4,
+        22.1,
+        22.7
+      ]
+    },
+    "axum": {
+      "reps": 3,
+      "rps": 42.8491,
+      "p50_ms": 600.2221,
+      "p95_ms": 1300.9409,
+      "p99_ms": 1500.0628,
+      "bad_responses": 0,
+      "cpu_cores": 0.0191,
+      "mem_mb": 4.05,
+      "requests": 2603,
+      "clicks_delta": null,
+      "click_drain_seconds": null,
+      "rps_per_core": 2243.4,
+      "rps_values": [
+        43.3,
+        42.8,
+        41.0
+      ]
+    }
+  },
+  "admin-crud": {
+    "rust": {
+      "reps": 3,
+      "rps": 425.583,
+      "p50_ms": 6.3759,
+      "p95_ms": 92.9891,
+      "p99_ms": 95.3122,
+      "bad_responses": 0,
+      "cpu_cores": 0.1492,
+      "mem_mb": 25.39,
+      "requests": 25572,
+      "clicks_delta": null,
+      "click_drain_seconds": null,
+      "rps_per_core": 2852.4,
+      "rps_values": [
+        640.5,
+        425.6,
+        350.3
+      ]
+    },
+    "php": {
+      "reps": 3,
+      "rps": 39.9895,
+      "p50_ms": 391.8499,
+      "p95_ms": 591.4403,
+      "p99_ms": 687.2282,
+      "bad_responses": 0,
+      "cpu_cores": 0.5889,
+      "mem_mb": 171.29,
+      "requests": 2414,
+      "clicks_delta": null,
+      "click_drain_seconds": null,
+      "rps_per_core": 67.9,
+      "rps_values": [
+        40.6,
+        39.5,
+        40.0
+      ]
+    },
+    "axum": {
+      "reps": 3,
+      "rps": 420.225,
+      "p50_ms": 6.1917,
+      "p95_ms": 93.4371,
+      "p99_ms": 95.6849,
+      "bad_responses": 0,
+      "cpu_cores": 0.0973,
+      "mem_mb": 4.19,
+      "requests": 25216,
+      "clicks_delta": null,
+      "click_drain_seconds": null,
+      "rps_per_core": 4318.9,
+      "rps_values": [
+        568.0,
+        420.2,
+        340.4
+      ]
+    }
+  }
+}

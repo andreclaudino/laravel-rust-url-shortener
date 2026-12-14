@@ -1,0 +1,29 @@
+{
+  "stack": "axum",
+  "workload": "admin-crud",
+  "rep": 3,
+  "vus": 15,
+  "started_at": "2026-12-14T20:58:18Z",
+  "finished_at": "2026-12-14T20:59:35Z",
+  "k6": {
+    "requests": 20450,
+    "rps": 340.41537803836076,
+    "failed_rate": 0,
+    "p50_ms": 7.4338940000000004,
+    "p95_ms": 95.5752947,
+    "p99_ms": 97.5322491,
+    "avg_ms": 43.916356799266524,
+    "max_ms": 189.832667,
+    "iterations": 10225,
+    "bad_responses": 0,
+    "vus_max": 15,
+    "workload": "admin-crud"
+  },
+  "app_cpu_avg_cores": 0.0973,
+  "app_cpu_max_cores": 0.7458,
+  "app_mem_avg_mb": 4.19,
+  "app_mem_max_mb": 4.49,
+  "cpu_samples": 33,
+  "clicks_delta": null,
+  "click_drain_seconds": null
+}

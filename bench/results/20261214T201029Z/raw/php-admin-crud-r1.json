@@ -1,0 +1,29 @@
+{
+  "stack": "php",
+  "workload": "admin-crud",
+  "rep": 1,
+  "vus": 15,
+  "started_at": "2026-12-14T20:48:48Z",
+  "finished_at": "2026-12-14T20:50:06Z",
+  "k6": {
+    "requests": 2456,
+    "rps": 40.60127427827368,
+    "failed_rate": 0,
+    "p50_ms": 388.091257,
+    "p95_ms": 590.99527275,
+    "p99_ms": 687.2282362499998,
+    "avg_ms": 368.0424958929153,
+    "max_ms": 797.012759,
+    "iterations": 1228,
+    "bad_responses": 0,
+    "vus_max": 15,
+    "workload": "admin-crud"
+  },
+  "app_cpu_avg_cores": 0.6065,
+  "app_cpu_max_cores": 4.6143,
+  "app_mem_avg_mb": 171.19,
+  "app_mem_max_mb": 171.62,
+  "cpu_samples": 34,
+  "clicks_delta": null,
+  "click_drain_seconds": null
+}

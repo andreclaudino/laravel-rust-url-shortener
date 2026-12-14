@@ -1,0 +1,144 @@
+{
+  "namespace": "laravel-rust-lab",
+  "reps": 5,
+  "stacks": {
+    "rust": {
+      "samples": [
+        {
+          "stack": "rust",
+          "pod": "shortener-rust-webapp-d4895c875-vd6zx",
+          "created_to_ready_s": 2.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 1
+        },
+        {
+          "stack": "rust",
+          "pod": "shortener-rust-webapp-d4895c875-f4h2v",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 2
+        },
+        {
+          "stack": "rust",
+          "pod": "shortener-rust-webapp-d4895c875-v59xj",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 3
+        },
+        {
+          "stack": "rust",
+          "pod": "shortener-rust-webapp-d4895c875-5vbkf",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 4
+        },
+        {
+          "stack": "rust",
+          "pod": "shortener-rust-webapp-d4895c875-972rn",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 5
+        }
+      ],
+      "created_to_ready_median_s": 3.0,
+      "started_to_ready_median_s": 1.0
+    },
+    "php": {
+      "samples": [
+        {
+          "stack": "php",
+          "pod": "shortener-php-webapp-5848c675d8-n957f",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 1
+        },
+        {
+          "stack": "php",
+          "pod": "shortener-php-webapp-5848c675d8-9q9jz",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 2
+        },
+        {
+          "stack": "php",
+          "pod": "shortener-php-webapp-5848c675d8-vkkkq",
+          "created_to_ready_s": 5.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 3
+        },
+        {
+          "stack": "php",
+          "pod": "shortener-php-webapp-5848c675d8-bpt6l",
+          "created_to_ready_s": 4.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 4
+        },
+        {
+          "stack": "php",
+          "pod": "shortener-php-webapp-5848c675d8-xlk5h",
+          "created_to_ready_s": 3.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 5
+        }
+      ],
+      "created_to_ready_median_s": 3.0,
+      "started_to_ready_median_s": 1.0
+    },
+    "axum": {
+      "samples": [
+        {
+          "stack": "axum",
+          "pod": "shortener-axum-webapp-5c5857c469-46c6b",
+          "created_to_ready_s": 1.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 1
+        },
+        {
+          "stack": "axum",
+          "pod": "shortener-axum-webapp-5c5857c469-f5qfj",
+          "created_to_ready_s": 1.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 2
+        },
+        {
+          "stack": "axum",
+          "pod": "shortener-axum-webapp-5c5857c469-mbdj7",
+          "created_to_ready_s": 1.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 3
+        },
+        {
+          "stack": "axum",
+          "pod": "shortener-axum-webapp-5c5857c469-8wvng",
+          "created_to_ready_s": 1.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 4
+        },
+        {
+          "stack": "axum",
+          "pod": "shortener-axum-webapp-5c5857c469-jb2g9",
+          "created_to_ready_s": 2.0,
+          "started_to_ready_s": 1.0,
+          "restarts_at_ready": 0,
+          "rep": 5
+        }
+      ],
+      "created_to_ready_median_s": 1.0,
+      "started_to_ready_median_s": 1.0
+    }
+  }
+}

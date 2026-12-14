@@ -200,17 +200,18 @@ def render_charts(agg, results_dir):
         fig, axes = plt.subplots(1, 3, figsize=(12, 4.4), dpi=100)
         fig.patch.set_facecolor(BG)
         metrics = [
-            ("build_seconds", "Clean Docker build (s)", lambda v: f"{v:.0f}s"),
-            ("image_bytes", "Image size (MB)", lambda v: f"{v / 1024 / 1024:.0f}"),
-            ("binary_bytes", "Binary size (MB)", lambda v: f"{v / 1024 / 1024:.1f}" if v else "n/a"),
+            ("build_seconds", "Clean Docker build (s)", lambda v: f"{v:.0f}s", lambda v: v),
+            ("image_bytes", "Image size (MB)", lambda v: f"{v / 1_000_000:.0f}" if v else "n/a", lambda v: v / 1_000_000 if v else 0),
+            ("binary_bytes", "Binary size (MB)", lambda v: f"{v / 1_000_000:.1f}" if v else "n/a", lambda v: v / 1_000_000 if v else 0),
         ]
-        for ax, (key, title, formatter) in zip(axes, metrics):
+        for ax, (key, title, formatter, scaler) in zip(axes, metrics):
             style_axes(ax)
-            vals = [build[s].get(key) for s in STACKS]
-            bars = ax.bar(range(3), [v if v else 0 for v in vals], color=[COLORS[s] for s in STACKS], width=0.6, zorder=3)
-            for bar, value in zip(bars, vals):
-                ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + (max([v for v in vals if v] or [1]) * 0.02),
-                        formatter(value) if value else "n/a", ha="center", va="bottom", fontsize=9.5, color=TEXT, fontweight="bold")
+            raw_vals = [build[s].get(key) for s in STACKS]
+            vals = [scaler(v) if v else 0 for v in raw_vals]
+            bars = ax.bar(range(3), vals, color=[COLORS[s] for s in STACKS], width=0.6, zorder=3)
+            for bar, raw, value in zip(bars, raw_vals, vals):
+                ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + (max(vals or [1]) * 0.02),
+                        formatter(raw) if raw else "n/a", ha="center", va="bottom", fontsize=9.5, color=TEXT, fontweight="bold")
             ax.set_xticks(range(3))
             ax.set_xticklabels([STACK_LABELS[s] for s in STACKS], fontsize=9.5)
             ax.set_title(title, fontsize=12, fontweight="bold", color=TEXT)
