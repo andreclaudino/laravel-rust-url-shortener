@@ -40,6 +40,26 @@ services:
       redis:
         condition: service_healthy
 
+  axum:
+    image: laravel-rust-lab/dev:latest
+    working_dir: /workspace/apps/axum-sqlx
+    ports:
+      - "8002:8080"
+    environment:
+      DATABASE_URL: postgres://app:secret@postgres/linkshort_axum
+      REDIS_URL: redis://redis:6379
+      ADMIN_TOKEN: dev-admin-token
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8080
+    volumes:
+      - ..:/workspace
+      - ${HOME}/.cache/laravel-rust-lab/cargo:/root/.cargo
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   dev:
     image: laravel-rust-lab/dev:latest
     build:
