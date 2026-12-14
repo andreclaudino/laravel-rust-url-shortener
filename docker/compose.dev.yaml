@@ -1,0 +1,41 @@
+name: laravel-rust-lab-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: linkshort
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d linkshort"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  dev:
+    image: laravel-rust-lab/dev:latest
+    build:
+      context: ..
+      dockerfile: docker/dev.Dockerfile
+    working_dir: /workspace
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgres://app:secret@postgres/linkshort
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ..:/workspace
+      - ${HOME}/.cache/laravel-rust-lab/cargo:/root/.cargo
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy

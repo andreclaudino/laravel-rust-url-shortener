@@ -1,0 +1,28 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Build output
+**/target/
+**/node_modules/
+apps/laravel-php/vendor/
+apps/laravel-php/public/build/
+apps/laravel-php/public/hot
+apps/laravel-php/bootstrap/cache/*.php
+apps/laravel-rust/public/build/
+apps/laravel-rust/bootstrap/ssr/
+apps/axum-sqlx/target/
+
+# Local data and logs
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/*
+!storage/**/.gitignore
+*.log
+.DS_Store
