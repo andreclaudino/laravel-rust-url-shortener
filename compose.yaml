@@ -1,0 +1,177 @@
+# One-command demo: `docker compose up --build`
+# Each stack gets its own database in the shared Postgres and its own Redis DB index.
+name: laravel-rust-url-shortener
+
+x-admin-token: &admin-token "${ADMIN_TOKEN:-dev-admin-token}"
+x-postgres-password: &postgres-password "${POSTGRES_PASSWORD:-secret}"
+x-app-key: &app-key "${APP_KEY:-base64:qQlqw+eyjZeuRZfkKow6h0vclgs3uoaNjV+cYya09J4=}"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: *postgres-password
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d postgres"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  # ---------- Laravel Rust (port 8081) ----------
+  laravel-rust:
+    build:
+      context: ./apps/laravel-rust
+    command: ["sh", "-c", "/app/laravel-rust migrate --force && /app/laravel-rust db:seed --force && exec /app/laravel-rust"]
+    environment:
+      APP_NAME: LinkShort
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: *app-key
+      APP_URL: http://localhost:8081
+      ADMIN_TOKEN: *admin-token
+      DB_CONNECTION: postgres
+      DATABASE_URL: "postgres://app:${POSTGRES_PASSWORD:-secret}@postgres/linkshort_rust"
+      REDIS_URL: redis://redis:6379
+      REDIS_DB: "0"
+      REDIS_CACHE_DB: "1"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: memory
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8000"
+    ports:
+      - "8081:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  laravel-rust-worker:
+    build:
+      context: ./apps/laravel-rust
+    command: ["sh", "-c", "until /app/laravel-rust migrate:status >/dev/null 2>&1; do sleep 1; done; exec /app/laravel-rust queue:work redis"]
+    environment:
+      APP_NAME: LinkShort
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: *app-key
+      ADMIN_TOKEN: *admin-token
+      DB_CONNECTION: postgres
+      DATABASE_URL: "postgres://app:${POSTGRES_PASSWORD:-secret}@postgres/linkshort_rust"
+      REDIS_URL: redis://redis:6379
+      REDIS_DB: "0"
+      REDIS_CACHE_DB: "1"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+    depends_on:
+      - laravel-rust
+    restart: unless-stopped
+
+  # ---------- Laravel PHP (port 8082) ----------
+  laravel-php:
+    build:
+      context: .
+      dockerfile: apps/laravel-php/Dockerfile
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["php artisan migrate --force && php artisan db:seed --force && exec /usr/local/bin/entrypoint.sh"]
+    environment:
+      APP_NAME: LinkShort
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: *app-key
+      APP_URL: http://localhost:8082
+      ADMIN_TOKEN: *admin-token
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: pgsql
+      DB_URL: "postgres://app:${POSTGRES_PASSWORD:-secret}@postgres/linkshort_php"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: file
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "2"
+      REDIS_CACHE_DB: "3"
+    ports:
+      - "8082:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  laravel-php-worker:
+    build:
+      context: .
+      dockerfile: apps/laravel-php/Dockerfile
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["until php artisan migrate:status >/dev/null 2>&1; do sleep 1; done; exec php artisan queue:work redis --tries=3"]
+    environment:
+      APP_NAME: LinkShort
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: *app-key
+      ADMIN_TOKEN: *admin-token
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: pgsql
+      DB_URL: "postgres://app:${POSTGRES_PASSWORD:-secret}@postgres/linkshort_php"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "2"
+      REDIS_CACHE_DB: "3"
+    depends_on:
+      - laravel-php
+    restart: unless-stopped
+
+  # ---------- Axum + SQLx (port 8083) ----------
+  axum:
+    build:
+      context: .
+      dockerfile: apps/axum-sqlx/Dockerfile
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["/app/linkshort seed && exec /app/linkshort"]
+    environment:
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8080"
+      ADMIN_TOKEN: *admin-token
+      DATABASE_URL: "postgres://app:${POSTGRES_PASSWORD:-secret}@postgres/linkshort_axum"
+      REDIS_URL: redis://redis:6379/4
+    ports:
+      - "8083:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  axum-worker:
+    build:
+      context: .
+      dockerfile: apps/axum-sqlx/Dockerfile
+    entrypoint: ["/app/linkshort", "worker"]
+    environment:
+      ADMIN_TOKEN: *admin-token
+      DATABASE_URL: "postgres://app:${POSTGRES_PASSWORD:-secret}@postgres/linkshort_axum"
+      REDIS_URL: redis://redis:6379/4
+    depends_on:
+      - axum
+    restart: unless-stopped
+
+volumes:
+  pgdata:

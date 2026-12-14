@@ -63,3 +63,8 @@ redis:
 
 nodeSelector:
   kubernetes.io/hostname: julia
+
+probes:
+  path: /up
+  initialDelaySeconds: 1
+  periodSeconds: 1

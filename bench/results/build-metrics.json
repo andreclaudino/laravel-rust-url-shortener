@@ -1,0 +1,24 @@
+{
+  "measured_at": "2026-12-14T20:15:11Z",
+  "method": "docker build --no-cache, same host (20 logical CPUs), sequential runs",
+  "stacks": {
+    "rust": {
+      "build_seconds": 124.4,
+      "image_bytes": 51002699,
+      "binary_bytes": 59200544,
+      "toolchain": "Rust 1.100.1, laravel-rust 0.3.0"
+    },
+    "php": {
+      "build_seconds": 96.2,
+      "image_bytes": 209143650,
+      "binary_bytes": null,
+      "toolchain": "PHP 8.4.28, Laravel 13.46.0, nginx + php-fpm (32 static workers)"
+    },
+    "axum": {
+      "build_seconds": 39.7,
+      "image_bytes": 34756105,
+      "binary_bytes": 8553664,
+      "toolchain": "Rust 1.100.1, Axum 0.8.9, SQLx 0.8.6"
+    }
+  }
+}

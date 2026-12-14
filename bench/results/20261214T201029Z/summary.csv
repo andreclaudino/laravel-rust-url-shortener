@@ -1,0 +1,3 @@
+stack,workload,rep,vus,requests,rps,failed_rate,p50_ms,p95_ms,p99_ms,avg_ms,max_ms,bad_responses,app_cpu_avg_cores,app_cpu_max_cores,app_mem_avg_mb,app_mem_max_mb,clicks_delta,click_drain_seconds
+rust,redirect-hot,1,50,287785,4793.359493058941,,5.364843,48.1604896,54.34909536,10.371956309196301,67.6435,0,0.508,4.1571,21.97,22.13,27075,
+php,redirect-hot,1,50,7461,122.9770267054026,,334.075988,985.024663,1194.9248438,404.3898038737426,1587.841657,0,0.9635,7.7251,163.16,165.05,7461,2.72

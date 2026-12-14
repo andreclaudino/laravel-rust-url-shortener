@@ -16,6 +16,7 @@ RUN apt-get update \
 
 COPY apps/laravel-php/docker/nginx.conf /etc/nginx/nginx.conf
 COPY apps/laravel-php/docker/php.ini /usr/local/etc/php/conf.d/zz-app.ini
+COPY apps/laravel-php/docker/fpm-pool.conf /usr/local/etc/php-fpm.d/zz-pool.conf
 COPY apps/laravel-php/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
