@@ -1,0 +1,9 @@
+dependencies:
+- name: postgres
+  repository: file://../deps/postgres
+  version: 0.1.0
+- name: redis
+  repository: file://../deps/redis
+  version: 0.1.0
+digest: sha256:1bccf4348187daf2c8261198dc8364ec52c121edc108f8642f50c3cbc5abf624
+generated: "2026-12-14T16:22:13.342894739-03:00"

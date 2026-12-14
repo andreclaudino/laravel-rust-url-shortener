@@ -1,0 +1,79 @@
+# Laravel 13 (PHP 8.4 + nginx + php-fpm) stack
+image:
+  repository: laravel-rust-lab/shortener-php
+  tag: bench
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+
+ingress:
+  host: shortener-php.127.0.0.1.nip.io
+
+env:
+  APP_NAME: LinkShort
+  APP_URL: "http://shortener-php.127.0.0.1.nip.io"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: pgsql
+  CACHE_STORE: redis
+  QUEUE_CONNECTION: redis
+  SESSION_DRIVER: file
+  REDIS_CLIENT: predis
+  REDIS_HOST: "{{ .Release.Name }}-redis"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+  REDIS_CACHE_DB: "1"
+
+secretEnv:
+  APP_KEY: APP_KEY
+  ADMIN_TOKEN: ADMIN_TOKEN
+  DB_URL: DB_URL
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+migrate:
+  enabled: true
+  command: ["php", "artisan"]
+  args: ["migrate", "--force"]
+
+worker:
+  enabled: true
+  command: ["php", "artisan"]
+  args: ["queue:work", "redis", "--tries=3"]
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+postgres:
+  auth:
+    database: linkshort_php
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+nodeSelector:
+  kubernetes.io/hostname: julia

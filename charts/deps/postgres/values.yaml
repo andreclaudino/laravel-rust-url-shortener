@@ -1,0 +1,23 @@
+image:
+  repository: postgres
+  tag: "17-alpine"
+  pullPolicy: IfNotPresent
+
+auth:
+  username: app
+  database: linkshort
+  existingSecret: ""
+  passwordKey: postgres-password
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+persistence:
+  enabled: false
+  size: 1Gi
+  storageClass: ""

@@ -1,0 +1,112 @@
+# Default values for the parameterized webapp chart.
+# Each stack overrides these in values-laravel-rust.yaml, values-laravel-php.yaml or values-axum.yaml.
+
+replicaCount: 1
+
+image:
+  repository: laravel-rust-lab/shortener-axum
+  tag: bench
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+# Container port exposed by the app image.
+containerPort: 8080
+
+# Override entrypoint / arguments only when needed.
+command: []
+args: []
+
+# Non-secret environment variables rendered into the ConfigMap.
+# Values are passed through Helm's `tpl`, so `{{ .Release.Name }}` works.
+env: {}
+
+# Secret mapping: env var name -> key inside the release secret.
+secretEnv: {}
+
+secret:
+  # Defaults to "<release>-secrets" when empty.
+  existingSecret: ""
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+probes:
+  path: /up
+  initialDelaySeconds: 3
+  periodSeconds: 10
+
+ingress:
+  enabled: true
+  className: nginx
+  host: shortener.example.127.0.0.1.nip.io
+  annotations: {}
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+
+# Optional init container that runs before the app starts (migrations).
+migrate:
+  enabled: false
+  command: []
+  args: []
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+# Optional worker Deployment using the same image.
+worker:
+  enabled: false
+  replicas: 1
+  command: []
+  args: []
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Subcharts
+postgres:
+  enabled: true
+  auth:
+    username: app
+    database: linkshort
+    existingSecret: ""
+    passwordKey: postgres-password
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+redis:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi

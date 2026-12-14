@@ -1,0 +1,79 @@
+# Laravel Rust 0.3 stack
+image:
+  repository: laravel-rust-lab/shortener-rust
+  tag: bench
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+
+ingress:
+  host: shortener-rust.127.0.0.1.nip.io
+
+env:
+  APP_NAME: LinkShort
+  APP_URL: "http://shortener-rust.127.0.0.1.nip.io"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: postgres
+  REDIS_URL: "redis://{{ .Release.Name }}-redis:6379"
+  REDIS_DB: "0"
+  REDIS_CACHE_DB: "1"
+  CACHE_STORE: redis
+  QUEUE_CONNECTION: redis
+  SESSION_DRIVER: memory
+  SERVER_HOST: 0.0.0.0
+  SERVER_PORT: "8000"
+
+secretEnv:
+  APP_KEY: APP_KEY
+  ADMIN_TOKEN: ADMIN_TOKEN
+  DATABASE_URL: DATABASE_URL
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+migrate:
+  enabled: true
+  command: ["/app/laravel-rust"]
+  args: ["migrate", "--force"]
+
+worker:
+  enabled: true
+  command: ["/app/laravel-rust"]
+  args: ["queue:work", "redis"]
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+postgres:
+  auth:
+    database: linkshort_rust
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+nodeSelector:
+  kubernetes.io/hostname: julia

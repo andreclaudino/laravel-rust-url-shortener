@@ -1,0 +1,17 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/vendor
+**/node_modules
+**/target
+**/.git
+apps/laravel-rust
+apps/laravel-php/storage/logs/*
+apps/laravel-php/storage/framework/cache/*
+apps/laravel-php/storage/framework/sessions/*
+apps/laravel-php/storage/framework/views/*
+apps/laravel-php/bootstrap/cache/*.php
+bench
+charts
+temporary
+*.log

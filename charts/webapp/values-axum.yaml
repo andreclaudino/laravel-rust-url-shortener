@@ -1,0 +1,65 @@
+# Axum 0.8 + SQLx + Redis stack
+image:
+  repository: laravel-rust-lab/shortener-axum
+  tag: bench
+  pullPolicy: IfNotPresent
+
+containerPort: 8080
+
+ingress:
+  host: shortener-axum.127.0.0.1.nip.io
+
+env:
+  SERVER_HOST: 0.0.0.0
+  SERVER_PORT: "8080"
+
+secretEnv:
+  ADMIN_TOKEN: ADMIN_TOKEN
+  DATABASE_URL: DATABASE_URL
+  REDIS_URL: REDIS_URL
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+migrate:
+  enabled: false
+
+worker:
+  enabled: true
+  command: ["/app/linkshort"]
+  args: ["worker"]
+  resources:
+    requests:
+      cpu: 250m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+postgres:
+  auth:
+    database: linkshort_axum
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+nodeSelector:
+  kubernetes.io/hostname: julia

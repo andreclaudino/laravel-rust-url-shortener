@@ -26,3 +26,6 @@ storage/app/*
 !storage/**/.gitignore
 *.log
 .DS_Store
+
+# Helm dependency archives (rebuilt with `helm dependency build`)
+charts/webapp/charts/

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+target
+node_modules
+public/build
+bootstrap/ssr
+storage/logs
+storage/framework
+storage/app
