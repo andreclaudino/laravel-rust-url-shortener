@@ -5,7 +5,11 @@ The same URL shortener built three times — **Laravel Rust 0.3**, **Laravel 13 
 deployment and a reproducible k6 benchmark.
 
 It is the companion repository for the article **"Laravel Rust: I Benchmarked the 18× Claim on a
-Real App"** (andreclaudino.com / LinkedIn / Medium, December 2026).
+Real App"** (published 2026-12-15):
+
+- Blog: https://andreclaudino.com/articles/laravel-rust-url-shortener/
+- LinkedIn: https://www.linkedin.com/pulse/laravel-rust-i-benchmarked-18-claim-real-app-andr%25C3%25A9-claudino-bomkf/
+- Medium: https://medium.com/@andrelgcclaudino/laravel-rust-i-benchmarked-the-18-claim-on-a-real-app-c084ed55fc78
 
 ```
                     ┌──────────────┐        ┌──────────────┐
